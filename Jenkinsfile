@@ -7,9 +7,9 @@ node('sonar-agent') {
     stage('SonarQube Analysis') {
         withSonarQubeEnv('sonarqube-local') {
             sh '''
-            sonar-scanner \
-            -Dsonar.projectKey=sonar-test-project \
-            -Dsonar.sources=.
+            dotnet sonarscanner begin /k:"sonar-test-project"
+            dotnet build
+            dotnet sonarscanner end
             '''
         }
     }
